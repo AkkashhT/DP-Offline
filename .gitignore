@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+uploads/
+outputs/
+node_modules/
+build/
+venv/
+.DS_Store
+*.egg-info/
+.paddleocr/

@@ -1,0 +1,17 @@
+version: '3.9'
+services:
+  backend:
+    build: ./backend
+    ports: ["8000:8000"]
+    volumes: ["./backend:/app", "dp-uploads:/app/uploads", "dp-outputs:/app/outputs"]
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    ports: ["3000:3000"]
+    volumes: ["./frontend/src:/app/src"]
+    environment: [CHOKIDAR_USEPOLLING=true]
+    depends_on: [backend]
+    restart: unless-stopped
+volumes:
+  dp-uploads:
+  dp-outputs:
